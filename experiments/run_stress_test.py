@@ -33,4 +33,4 @@ for s in range(10):
             rng=np.random.default_rng(900+s)
             X,_,_=_featurize([make(kind,i,rng) for i in range(200)])
             res.setdefault((name,kind),[]).append(float(np.mean(d.predict(X))))
-for k,v in res.items(): print(k, f"false-flag rate {100*np.mean(v):.1f}% +/- {196*np.std(v,ddof=1)/100/math.sqrt(10)*1:.3f}", f"min {100*min(v):.1f} max {100*max(v):.1f}")
+for k,v in res.items(): print(k, f"false-flag rate {100*np.mean(v):.1f}% +/- {196*np.std(v,ddof=1)/math.sqrt(len(v)):.1f}%", f"min {100*min(v):.1f}% max {100*max(v):.1f}%")
