@@ -2,440 +2,440 @@
   "raw": {
     "2 m GPS error": {
       "precision": {
-        "mean": 0.7101,
-        "ci95": 0.0288
+        "mean": 0.7207,
+        "ci95": 0.0201
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.8297,
-        "ci95": 0.0198
+        "mean": 0.8373,
+        "ci95": 0.0137
       },
       "false_alerts_per_hour": {
-        "mean": 4.103,
-        "ci95": 0.3373
+        "mean": 3.841,
+        "ci95": 0.3126
       }
     },
     "5 m GPS error": {
       "precision": {
-        "mean": 0.8918,
-        "ci95": 0.0231
+        "mean": 0.8983,
+        "ci95": 0.0226
       },
       "recall": {
-        "mean": 0.8427,
-        "ci95": 0.0304
+        "mean": 1.0,
+        "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.8657,
-        "ci95": 0.0212
+        "mean": 0.9461,
+        "ci95": 0.0127
       },
       "false_alerts_per_hour": {
-        "mean": 1.046,
-        "ci95": 0.2575
+        "mean": 1.141,
+        "ci95": 0.2913
       }
     },
     "10 m GPS error": {
       "precision": {
-        "mean": 0.4177,
-        "ci95": 0.0228
+        "mean": 0.4813,
+        "ci95": 0.033
       },
       "recall": {
-        "mean": 0.7775,
-        "ci95": 0.0214
+        "mean": 0.8641,
+        "ci95": 0.0277
       },
       "f1_score": {
-        "mean": 0.5427,
-        "ci95": 0.0224
+        "mean": 0.6167,
+        "ci95": 0.03
       },
       "false_alerts_per_hour": {
-        "mean": 10.955,
-        "ci95": 0.5374
+        "mean": 9.26,
+        "ci95": 0.7246
       }
     },
     "15 m GPS error": {
       "precision": {
-        "mean": 0.2679,
-        "ci95": 0.0148
+        "mean": 0.2763,
+        "ci95": 0.0194
       },
       "recall": {
-        "mean": 0.9982,
-        "ci95": 0.0034
+        "mean": 0.9979,
+        "ci95": 0.0042
       },
       "f1_score": {
-        "mean": 0.4219,
-        "ci95": 0.0184
+        "mean": 0.432,
+        "ci95": 0.0241
       },
       "false_alerts_per_hour": {
-        "mean": 27.558,
-        "ci95": 0.2844
+        "mean": 25.95,
+        "ci95": 0.7035
       }
     },
     "30% dropout": {
       "precision": {
-        "mean": 0.9128,
-        "ci95": 0.0166
+        "mean": 0.9173,
+        "ci95": 0.0192
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.9542,
-        "ci95": 0.009
+        "mean": 0.9566,
+        "ci95": 0.0107
       },
       "false_alerts_per_hour": {
-        "mean": 0.884,
-        "ci95": 0.1472
+        "mean": 0.927,
+        "ci95": 0.1986
       }
     },
     "15% jump spikes": {
       "precision": {
-        "mean": 0.2642,
-        "ci95": 0.0177
+        "mean": 0.2593,
+        "ci95": 0.0148
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.4172,
-        "ci95": 0.0225
+        "mean": 0.4112,
+        "ci95": 0.0188
       },
       "false_alerts_per_hour": {
-        "mean": 29.511,
-        "ci95": 0.1898
+        "mean": 29.415,
+        "ci95": 0.1506
       }
     }
   },
   "hampel": {
     "2 m GPS error": {
       "precision": {
-        "mean": 0.6896,
-        "ci95": 0.0269
+        "mean": 0.7517,
+        "ci95": 0.0221
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.8156,
-        "ci95": 0.0189
+        "mean": 0.8578,
+        "ci95": 0.0145
       },
       "false_alerts_per_hour": {
-        "mean": 4.528,
-        "ci95": 0.3272
+        "mean": 3.279,
+        "ci95": 0.3522
       }
     },
     "5 m GPS error": {
       "precision": {
-        "mean": 0.903,
-        "ci95": 0.023
+        "mean": 0.9039,
+        "ci95": 0.0305
       },
       "recall": {
-        "mean": 0.829,
-        "ci95": 0.0297
+        "mean": 0.862,
+        "ci95": 0.03
       },
       "f1_score": {
-        "mean": 0.8636,
-        "ci95": 0.0209
+        "mean": 0.8818,
+        "ci95": 0.0255
       },
       "false_alerts_per_hour": {
-        "mean": 0.903,
-        "ci95": 0.2289
+        "mean": 0.921,
+        "ci95": 0.3195
       }
     },
     "10 m GPS error": {
       "precision": {
-        "mean": 0.4669,
-        "ci95": 0.0247
+        "mean": 0.5048,
+        "ci95": 0.0344
       },
       "recall": {
-        "mean": 0.8605,
-        "ci95": 0.0255
+        "mean": 0.7855,
+        "ci95": 0.0248
       },
       "f1_score": {
-        "mean": 0.6048,
-        "ci95": 0.0253
+        "mean": 0.6125,
+        "ci95": 0.0263
       },
       "false_alerts_per_hour": {
-        "mean": 9.937,
-        "ci95": 0.6471
+        "mean": 7.706,
+        "ci95": 0.8341
       }
     },
     "15 m GPS error": {
       "precision": {
-        "mean": 0.2774,
-        "ci95": 0.0161
+        "mean": 0.2901,
+        "ci95": 0.022
       },
       "recall": {
-        "mean": 0.996,
-        "ci95": 0.0053
+        "mean": 0.992,
+        "ci95": 0.0089
       },
       "f1_score": {
-        "mean": 0.4334,
-        "ci95": 0.0198
+        "mean": 0.4479,
+        "ci95": 0.0266
       },
       "false_alerts_per_hour": {
-        "mean": 26.211,
-        "ci95": 0.2772
+        "mean": 24.15,
+        "ci95": 1.0716
       }
     },
     "30% dropout": {
       "precision": {
-        "mean": 0.829,
-        "ci95": 0.0262
+        "mean": 0.8785,
+        "ci95": 0.0286
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.9059,
-        "ci95": 0.0162
+        "mean": 0.9347,
+        "ci95": 0.0165
       },
       "false_alerts_per_hour": {
-        "mean": 1.925,
-        "ci95": 0.2636
+        "mean": 1.402,
+        "ci95": 0.321
       }
     },
     "15% jump spikes": {
       "precision": {
-        "mean": 0.4508,
-        "ci95": 0.026
+        "mean": 0.4399,
+        "ci95": 0.0216
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.6204,
-        "ci95": 0.0254
+        "mean": 0.6103,
+        "ci95": 0.0208
       },
       "false_alerts_per_hour": {
-        "mean": 12.913,
-        "ci95": 0.7084
+        "mean": 13.096,
+        "ci95": 0.4749
       }
     }
   },
   "kalman": {
     "2 m GPS error": {
       "precision": {
-        "mean": 0.4069,
-        "ci95": 0.0144
+        "mean": 0.417,
+        "ci95": 0.0218
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.578,
-        "ci95": 0.0145
+        "mean": 0.5877,
+        "ci95": 0.0219
       },
       "false_alerts_per_hour": {
-        "mean": 14.718,
-        "ci95": 0.5967
+        "mean": 13.865,
+        "ci95": 0.6847
       }
     },
     "5 m GPS error": {
       "precision": {
-        "mean": 0.948,
-        "ci95": 0.0224
+        "mean": 0.9509,
+        "ci95": 0.02
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.973,
-        "ci95": 0.012
+        "mean": 0.9746,
+        "ci95": 0.0106
       },
       "false_alerts_per_hour": {
-        "mean": 0.562,
-        "ci95": 0.2444
+        "mean": 0.52,
+        "ci95": 0.2293
       }
     },
     "10 m GPS error": {
       "precision": {
-        "mean": 0.7087,
-        "ci95": 0.0394
+        "mean": 0.8099,
+        "ci95": 0.0296
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.828,
-        "ci95": 0.0273
+        "mean": 0.8943,
+        "ci95": 0.0178
       },
       "false_alerts_per_hour": {
-        "mean": 4.158,
-        "ci95": 0.5742
+        "mean": 2.368,
+        "ci95": 0.4886
       }
     },
     "15 m GPS error": {
       "precision": {
-        "mean": 0.3533,
-        "ci95": 0.016
+        "mean": 0.4961,
+        "ci95": 0.0319
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.5216,
-        "ci95": 0.0177
+        "mean": 0.6618,
+        "ci95": 0.0282
       },
       "false_alerts_per_hour": {
-        "mean": 18.507,
-        "ci95": 0.7995
+        "mean": 10.067,
+        "ci95": 0.6107
       }
     },
     "30% dropout": {
       "precision": {
-        "mean": 0.7335,
-        "ci95": 0.0159
+        "mean": 0.7662,
+        "ci95": 0.0227
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.846,
-        "ci95": 0.0105
+        "mean": 0.8672,
+        "ci95": 0.0144
       },
       "false_alerts_per_hour": {
-        "mean": 3.415,
-        "ci95": 0.2489
+        "mean": 3.127,
+        "ci95": 0.3346
       }
     },
     "15% jump spikes": {
       "precision": {
-        "mean": 0.3468,
-        "ci95": 0.0232
+        "mean": 0.3566,
+        "ci95": 0.021
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.514,
-        "ci95": 0.0262
+        "mean": 0.5249,
+        "ci95": 0.0229
       },
       "false_alerts_per_hour": {
-        "mean": 19.964,
-        "ci95": 0.6347
+        "mean": 18.589,
+        "ci95": 0.6625
       }
     }
   },
   "hampel+kalman": {
     "2 m GPS error": {
       "precision": {
-        "mean": 0.486,
-        "ci95": 0.0146
+        "mean": 0.4473,
+        "ci95": 0.025
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.6538,
-        "ci95": 0.0132
+        "mean": 0.6172,
+        "ci95": 0.0241
       },
       "false_alerts_per_hour": {
-        "mean": 10.686,
-        "ci95": 0.5668
+        "mean": 12.265,
+        "ci95": 0.7325
       }
     },
     "5 m GPS error": {
       "precision": {
-        "mean": 0.9673,
-        "ci95": 0.0132
+        "mean": 0.9591,
+        "ci95": 0.0116
       },
       "recall": {
-        "mean": 0.9818,
-        "ci95": 0.0111
+        "mean": 1.0,
+        "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.9744,
-        "ci95": 0.0101
+        "mean": 0.979,
+        "ci95": 0.0061
       },
       "false_alerts_per_hour": {
-        "mean": 0.342,
-        "ci95": 0.1455
+        "mean": 0.418,
+        "ci95": 0.1245
       }
     },
     "10 m GPS error": {
       "precision": {
-        "mean": 0.7977,
-        "ci95": 0.031
+        "mean": 0.844,
+        "ci95": 0.0238
       },
       "recall": {
-        "mean": 0.9343,
-        "ci95": 0.0196
+        "mean": 1.0,
+        "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.8596,
-        "ci95": 0.0194
+        "mean": 0.915,
+        "ci95": 0.0143
       },
       "false_alerts_per_hour": {
-        "mean": 2.407,
-        "ci95": 0.4243
+        "mean": 1.841,
+        "ci95": 0.3053
       }
     },
     "15 m GPS error": {
       "precision": {
-        "mean": 0.4491,
-        "ci95": 0.0223
+        "mean": 0.5392,
+        "ci95": 0.0296
       },
       "recall": {
-        "mean": 0.9959,
-        "ci95": 0.0054
+        "mean": 1.0,
+        "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.6183,
-        "ci95": 0.0214
+        "mean": 0.6995,
+        "ci95": 0.0251
       },
       "false_alerts_per_hour": {
-        "mean": 12.386,
-        "ci95": 0.91
+        "mean": 8.483,
+        "ci95": 0.6954
       }
     },
     "30% dropout": {
       "precision": {
-        "mean": 0.8132,
-        "ci95": 0.0314
+        "mean": 0.7484,
+        "ci95": 0.0271
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.8962,
-        "ci95": 0.0197
+        "mean": 0.8555,
+        "ci95": 0.018
       },
       "false_alerts_per_hour": {
-        "mean": 2.165,
-        "ci95": 0.3787
+        "mean": 3.472,
+        "ci95": 0.4797
       }
     },
     "15% jump spikes": {
       "precision": {
-        "mean": 0.5276,
-        "ci95": 0.0263
+        "mean": 0.4824,
+        "ci95": 0.0196
       },
       "recall": {
         "mean": 1.0,
         "ci95": 0.0
       },
       "f1_score": {
-        "mean": 0.6898,
-        "ci95": 0.0234
+        "mean": 0.6503,
+        "ci95": 0.0176
       },
       "false_alerts_per_hour": {
-        "mean": 9.483,
-        "ci95": 0.5833
+        "mean": 11.05,
+        "ci95": 0.632
       }
     }
   }

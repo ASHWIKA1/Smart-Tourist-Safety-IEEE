@@ -123,6 +123,19 @@ def generate_trajectory(
                 dx_m=float(rng.normal(0.0, 5.0)),
                 dy_m=float(rng.normal(0.0, 8.0)),
             )
+        elif scenario_type == "normal_detour":
+            # Benign detour: walk 25-60 m off route (shop, viewpoint), pause, return
+            if i == 0:
+                detour_m = float(rng.uniform(25.0, 60.0))
+                side = float(rng.choice([-1.0, 1.0]))
+            base_pt = _interpolate_route(planned_route, 0.08 + 0.17 * progress)
+            frac = max(0.0, min(1.0, (i - 4) / 5.0, (20 - i) / 5.0))
+            base_pt = _offset_point(
+                base_pt.lat,
+                base_pt.lon,
+                dx_m=float(rng.normal(0.0, 5.0)),
+                dy_m=side * detour_m * frac + float(rng.normal(0.0, 8.0)),
+            )
         elif scenario_type == "sightseeing_safe":
             # Normal walk then pauses at Heritage Plaza (Safe zone) to sightsee
             if i < 6:
@@ -223,7 +236,8 @@ def generate_dataset(
 
     # ~75% normal (including sightseeing in safe zones), ~25% anomalous
     scenario_choices = [
-        ("normal", 0.50),
+        ("normal", 0.35),
+        ("normal_detour", 0.15),
         ("sightseeing_safe", 0.25),
         ("off_route_stop", 0.10),
         ("erratic_speed", 0.08),

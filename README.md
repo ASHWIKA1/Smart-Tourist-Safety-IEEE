@@ -9,7 +9,7 @@ Phase 1 Core Engine and Experimental Suite (aligned with the Phase-I IEEE system
 - `src/tourist_safety/identity.py`: W3C-inspired DID & Verifiable Credential issuance with Ed25519 digital signatures, canonical JSON + SHA-256 hashing, off-chain PII separation, hash-chained permissioned ledger simulation, revocation, expiry, and replay-nonce checks.
 - `src/tourist_safety/incident.py`: End-to-end alert prioritization (`SOS > restricted_zone > movement_anomaly`) and incident lifecycle tracking (`pending -> acknowledged -> in_progress -> resolved`).
 - `src/tourist_safety/preprocess.py`: GPS prefiltering - Hampel spike filter and causal gated constant-velocity Kalman filter (Experiment B-2).
-- `src/tourist_safety/simulator.py`: Reproducible trajectory-split synthetic tourist movement generator with configurable GPS error, dropouts, and sudden jumps.
+- `src/tourist_safety/simulator.py`: Reproducible trajectory-split synthetic tourist movement generator (including benign `normal_detour` scenarios) with configurable GPS error, dropouts, and sudden jumps.
 
 ## Running Tests & Experiments
 
@@ -24,7 +24,7 @@ $env:PYTHONPATH="src"; .\.venv\Scripts\python.exe experiments\run_experiments.py
 $env:PYTHONPATH="src"; .\.venv\Scripts\python.exe experiments\run_prefilter_experiment.py
 ```
 
-Other experiment scripts: `experiments/run_ablation_and_ci.py` (10-seed comparison + feature ablation, Tables II-III) and
+Other experiment scripts: `experiments/run_ablation_and_ci.py` (10-seed comparison + feature ablation, Tables II-III), `experiments/run_stress_test.py` (10-seed benign detour and GPS drift stress test), and
 `experiments/run_backend_experiments.py` (Experiment D, live FastAPI + WebSocket).
 
-The conference paper (IEEE two-column) is in `paper/Smart_Tourist_Safety_IEEE_Conference_Final.pdf` (and `.docx`).
+The revised conference paper (IEEE two-column) is in `paper/Smart_Tourist_Safety_IEEE_Revised.pdf` (and `.docx`).
