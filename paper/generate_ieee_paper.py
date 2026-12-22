@@ -93,7 +93,7 @@ def generate_figures(p1: dict, p2: dict) -> None:
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, fontsize=8)
     ax.set_ylabel("Score", fontsize=9)
-    ax.set_title("Experiment A: Detection Performance (300 Held-Out Trajectories)", fontsize=9.5)
+    ax.set_title("Experiment A: Detection Performance (Mean of 10 Seeds)", fontsize=9.5)
     ax.grid(axis="y", linestyle="--", alpha=0.4)
     ax.legend(fontsize=7.8, loc="lower right")
     for idx, val in enumerate(f1):

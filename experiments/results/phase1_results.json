@@ -7,116 +7,116 @@
   },
   "experiment_a_model_comparison": [
     {
-      "precision": 0.3288,
+      "precision": 0.3119,
       "recall": 1.0,
-      "f1_score": 0.4948,
-      "fpr": 0.6447,
-      "auc": 0.795,
-      "false_alerts_per_hour": 19.34,
-      "tp": 72,
-      "fp": 147,
+      "f1_score": 0.4755,
+      "fpr": 0.6466,
+      "auc": 0.7866,
+      "false_alerts_per_hour": 19.4,
+      "tp": 68,
+      "fp": 150,
       "fn": 0,
-      "tn": 81,
+      "tn": 82,
       "model": "Rule-Based",
-      "detection_delay_s": 11.53
+      "detection_delay_s": 9.71
     },
     {
-      "precision": 0.973,
+      "precision": 0.9577,
       "recall": 1.0,
-      "f1_score": 0.9863,
-      "fpr": 0.0088,
+      "f1_score": 0.9784,
+      "fpr": 0.0129,
       "auc": 1.0,
-      "false_alerts_per_hour": 0.26,
-      "tp": 72,
-      "fp": 2,
+      "false_alerts_per_hour": 0.39,
+      "tp": 68,
+      "fp": 3,
       "fn": 0,
-      "tn": 226,
+      "tn": 229,
       "model": "Local Outlier Factor (LOF)",
-      "detection_delay_s": 5.07
+      "detection_delay_s": 7.28
     },
     {
-      "precision": 0.973,
+      "precision": 0.9577,
       "recall": 1.0,
-      "f1_score": 0.9863,
-      "fpr": 0.0088,
-      "auc": 0.9967,
-      "false_alerts_per_hour": 0.26,
-      "tp": 72,
-      "fp": 2,
+      "f1_score": 0.9784,
+      "fpr": 0.0129,
+      "auc": 0.9999,
+      "false_alerts_per_hour": 0.39,
+      "tp": 68,
+      "fp": 3,
       "fn": 0,
-      "tn": 226,
+      "tn": 229,
       "model": "Isolation Forest",
-      "detection_delay_s": 6.11
+      "detection_delay_s": 9.34
     },
     {
-      "precision": 0.9722,
-      "recall": 0.9722,
-      "f1_score": 0.9722,
-      "fpr": 0.0088,
-      "auc": 0.9967,
-      "false_alerts_per_hour": 0.26,
-      "tp": 70,
-      "fp": 2,
-      "fn": 2,
-      "tn": 226,
+      "precision": 0.9577,
+      "recall": 1.0,
+      "f1_score": 0.9784,
+      "fpr": 0.0129,
+      "auc": 0.9999,
+      "false_alerts_per_hour": 0.39,
+      "tp": 68,
+      "fp": 3,
+      "fn": 0,
+      "tn": 229,
       "model": "Geo-fencing + Isolation Forest",
-      "detection_delay_s": 6.25
+      "detection_delay_s": 9.41
     }
   ],
   "experiment_b_gps_sensitivity": [
     {
       "condition": "2m GPS error",
       "missed_detections_fn": 0,
-      "false_alerts_fp": 21,
-      "precision": 0.7,
+      "false_alerts_fp": 28,
+      "precision": 0.6627,
       "recall": 1.0,
-      "f1_score": 0.8235,
-      "false_alerts_per_hour": 4.17
+      "f1_score": 0.7971,
+      "false_alerts_per_hour": 5.79
     },
     {
       "condition": "5m GPS error",
-      "missed_detections_fn": 11,
-      "false_alerts_fp": 4,
-      "precision": 0.9048,
-      "recall": 0.7755,
-      "f1_score": 0.8352,
-      "false_alerts_per_hour": 0.79
+      "missed_detections_fn": 2,
+      "false_alerts_fp": 2,
+      "precision": 0.9643,
+      "recall": 0.9643,
+      "f1_score": 0.9643,
+      "false_alerts_per_hour": 0.42
     },
     {
       "condition": "10m GPS error",
-      "missed_detections_fn": 14,
-      "false_alerts_fp": 53,
-      "precision": 0.4045,
-      "recall": 0.72,
-      "f1_score": 0.518,
-      "false_alerts_per_hour": 10.6
+      "missed_detections_fn": 7,
+      "false_alerts_fp": 45,
+      "precision": 0.55,
+      "recall": 0.8871,
+      "f1_score": 0.679,
+      "false_alerts_per_hour": 9.78
     },
     {
       "condition": "15m GPS error",
       "missed_detections_fn": 0,
-      "false_alerts_fp": 143,
-      "precision": 0.2513,
+      "false_alerts_fp": 139,
+      "precision": 0.2404,
       "recall": 1.0,
-      "f1_score": 0.4017,
-      "false_alerts_per_hour": 28.22
+      "f1_score": 0.3877,
+      "false_alerts_per_hour": 26.73
     },
     {
       "condition": "Missing GPS readings (30% dropout)",
       "missed_detections_fn": 0,
-      "false_alerts_fp": 1,
-      "precision": 0.9821,
+      "false_alerts_fp": 4,
+      "precision": 0.9273,
       "recall": 1.0,
-      "f1_score": 0.991,
-      "false_alerts_per_hour": 0.21
+      "f1_score": 0.9623,
+      "false_alerts_per_hour": 0.81
     },
     {
       "condition": "Sudden GPS jumps (15% spike)",
       "missed_detections_fn": 0,
-      "false_alerts_fp": 150,
-      "precision": 0.2424,
+      "false_alerts_fp": 154,
+      "precision": 0.2143,
       "recall": 1.0,
-      "f1_score": 0.3902,
-      "false_alerts_per_hour": 29.61
+      "f1_score": 0.3529,
+      "false_alerts_per_hour": 29.24
     }
   ],
   "experiment_c_identity_security": {
