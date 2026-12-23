@@ -863,10 +863,10 @@ def build_ieee_docx(p1: dict, p2: dict, p3: dict) -> Path:
         "This paper presented the end-to-end implementation and empirical evaluation of a six-module Smart "
         "Tourist Safety Monitoring and Incident Response System uniting Kotlin mobile telemetry, FastAPI/"
         "PostGIS services, geo-fencing, unsupervised movement-anomaly detection, Ed25519 + SHA-256 "
-        "permissioned identity anchoring, and a React/OpenStreetMap authority dashboard. All 14 automated "
+        "permissioned identity anchoring, and a React/OpenStreetMap authority dashboard. All 18 automated "
         "backend/core tests, Android Gradle unit tests and APK assembly, and React production builds pass. "
-        "Controlled 10-seed trajectory-split evaluations demonstrate F1-scores of 0.9956 ± 0.0032 (LOF) and "
-        "0.9677 ± 0.0110 (Isolation Forest) versus 0.5108 ± 0.0267 for static rules, alongside 100% rejection "
+        "Controlled 10-seed trajectory-split evaluations demonstrate F1-scores of 0.9934 ± 0.0043 (LOF) and "
+        "0.9724 ± 0.0182 (Isolation Forest) versus 0.5164 ± 0.0255 for static rules, alongside 100% rejection "
         "across five credential attack vectors on our local ledger and 137.37 ms average live WebSocket alert "
         "delivery."
     )

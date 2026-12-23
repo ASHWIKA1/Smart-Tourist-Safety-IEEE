@@ -35,7 +35,7 @@ geetha@ksrct.ac.in}
 \maketitle
 
 \begin{abstract}
-Visitors travelling in unfamiliar destinations face medical emergencies, theft, disorientation, and restricted-area hazards. When identity checks, location tracking, and emergency reporting live in separate tools, responders lose critical minutes gathering context. This paper presents the six-module implementation and controlled evaluation of a Smart Tourist Safety Monitoring and Incident Response System. The prototype connects a Kotlin Jetpack Compose Android app, a Python FastAPI backend with a PostgreSQL/PostGIS spatial schema and WebSocket streaming, circular and polygonal geo-fencing, movement-window anomaly detection, Ed25519-signed Verifiable Credentials anchored on a local hash-chained permissioned ledger (with companion Hyperledger Fabric chaincode), and a React/OpenStreetMap authority console. Personal records remain off-chain while SHA-256 credential hashes, issuer public keys, expiry timestamps, and revocation flags are recorded on-chain. We separate trajectory-split simulation tests (Experiments A, B, and feature ablation across 10 independent seeds) from implemented software benchmarks (Experiments C and D). Across 10 seeds (300 held-out trajectories per seed at 3.5~m GPS noise), Local Outlier Factor (LOF) and Isolation Forest achieved F1-scores of $0.9956 \pm 0.0032$ and $0.9677 \pm 0.0110$ (0.09 and 0.66 false alerts per tourist-hour), outperforming a static rule baseline ($0.5108 \pm 0.0267$). Hybrid geo-fencing plus Isolation Forest scored $0.9672 \pm 0.0117$ F1, trading minor boundary recall for explicit restricted-zone escalation. Raising GPS error to 10--15~m or injecting 15\% jump spikes sharply increased false alerts, motivating pre-filtering before feature extraction. On the implemented backend, credential verification rejected 100\% of tampered, expired, revoked, rogue-signed, and replayed credentials in under 0.45~ms, and live WebSocket alert delivery averaged 137.37~ms across 20 end-to-end incident workflows.
+Visitors travelling in unfamiliar destinations face medical emergencies, theft, disorientation, and restricted-area hazards. When identity checks, location tracking, and emergency reporting live in separate tools, responders lose critical minutes gathering context. This paper presents the six-module implementation and controlled evaluation of a Smart Tourist Safety Monitoring and Incident Response System. The prototype connects a Kotlin Jetpack Compose Android app, a Python FastAPI backend with a PostgreSQL/PostGIS spatial schema and WebSocket streaming, circular and polygonal geo-fencing, movement-window anomaly detection, Ed25519-signed Verifiable Credentials anchored on a local hash-chained permissioned ledger (with companion Hyperledger Fabric chaincode), and a React/OpenStreetMap authority console. Personal records remain off-chain while SHA-256 credential hashes, issuer public keys, expiry timestamps, and revocation flags are recorded on-chain. We separate trajectory-split simulation tests (Experiments A, B, and feature ablation across 10 independent seeds) from implemented software benchmarks (Experiments C and D). Across 10 seeds (300 held-out trajectories per seed at 3.5~m GPS noise), Local Outlier Factor (LOF) and Isolation Forest achieved F1-scores of $0.9934 \pm 0.0043$ and $0.9724 \pm 0.0182$ (0.15 and 0.38 false alerts per tourist-hour), outperforming a static rule baseline ($0.5164 \pm 0.0255$). Hybrid geo-fencing plus Isolation Forest scored $0.9718 \pm 0.0180$ F1, trading minor boundary recall for explicit restricted-zone escalation. Adding benign detours to training reduced false flags on detour walks from 61.2\% to 7.0\% (Isolation Forest) and 99.6\% to 0.4\% (LOF). Under 10--15~m GPS error or 15\% jump spikes, a 10-seed prefiltering study (Hampel + gated Kalman) raised F1 from 0.617 to 0.915 at 10~m noise and from 0.411 to 0.650 under jump spikes. On the implemented backend, credential verification rejected 100\% of tampered, expired, revoked, rogue-signed, and replayed credentials in under 0.45~ms, and live WebSocket alert delivery averaged 137.37~ms across 20 end-to-end incident workflows.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -135,16 +135,16 @@ v_i = \frac{d(p_{i-1}, p_i)}{t_i - t_{i-1}}, \quad a(x) = -\text{score\_samples}
 The decision threshold $\tau$ for Isolation Forest and LOF is selected via 120-point grid search on the held-out validation split to maximize F1-score, whereas the Rule-Based baseline uses fixed domain thresholds ($\text{stop} \ge 65\text{~s}$ with $\text{dev} \ge 35\text{~m}$, $\text{max\_dev} \ge 95\text{~m}$, $\text{max\_speed} \ge 4.8\text{~m/s}$, or $\text{gap\_ratio} \ge 0.5$). In the hybrid detector, restricted-zone occupancy forces an alert, caution zones and restricted buffers add $+0.06$ to $a(x)$, and safe zones subtract $0.04$ to dampen benign sightseeing pauses. Incident priority follows manual SOS (\texttt{critical}) $>$ restricted entry (\texttt{high}) $>$ movement anomaly (\texttt{warning}).
 
 \section{Experimental Setup}
-All Python benchmarks ran under Python 3.10.6 (\texttt{scikit-learn} 1.7.2, \texttt{cryptography} 50.0.2, \texttt{FastAPI} 0.162.5) with deterministic seeds. Automated verification passes across all 14 backend/core \texttt{pytest} cases, Android Gradle unit tests and debug APK packaging, and the React/TypeScript production build.
+All Python benchmarks ran under Python 3.10.6 (\texttt{scikit-learn} 1.7.2, \texttt{cryptography} 50.0.2, \texttt{FastAPI} 0.162.5) with deterministic seeds, and Experiments A, B, B-2, ablation, and detour stress tests ran under Python 3.12.3 (\texttt{scikit-learn} 1.10.0). Automated verification passes across all 18 backend/core \texttt{pytest} cases, Android Gradle unit tests and debug APK packaging, and the React/TypeScript production build.
 
-\textbf{Simulation Protocol (Experiments A, B, and Ablation):} Each synthetic trajectory spans 24 points at 5~s spacing (120~s) across five classes: normal walking (50\%), safe-zone sightseeing stops (25\%), off-route stops (10\%), erratic speed bursts (8\%), and restricted-zone intrusions (7\%). Independent seeds generate 400 training trajectories (normal windows for unsupervised fitting), 150 validation trajectories ($\tau$ calibration), and 300 held-out test trajectories at 3.5~m Gaussian GPS noise. To quantify variance, we repeat Experiment A and the feature-ablation study across 10 independent random seeds and report mean $\pm 95\%$ confidence intervals. False alerts per simulated tourist-hour are computed as $\text{FA/hr} = \text{FP} / ((N_{\text{normal}} \times 120\,\text{s}) / 3600)$. Experiment B evaluates 200 trajectories per setting across 2~m, 5~m, 10~m, and 15~m GPS error, 30\% packet dropout, and 15\% sudden jump spikes (60--110~m). Synthetic tests verify software behaviour under stated assumptions and do not represent field tourist trials.
+\textbf{Simulation Protocol (Experiments A, B, and Ablation):} Each synthetic trajectory spans 24 points at 5~s spacing (120~s) across six classes: normal walking (35\%), benign off-route detours of 25--60~m returning to the route (15\%), safe-zone sightseeing stops (25\%), off-route stops (10\%), erratic speed bursts (8\%), and restricted-zone intrusions (7\%). Independent seeds generate 400 training trajectories (normal windows for unsupervised fitting), 150 validation trajectories ($\tau$ calibration), and 300 held-out test trajectories at 3.5~m Gaussian GPS noise. To quantify variance, we repeat Experiment A and the feature-ablation study across 10 independent random seeds and report mean $\pm 95\%$ confidence intervals. False alerts per simulated tourist-hour are computed as $\text{FA/hr} = \text{FP} / ((N_{\text{normal}} \times 120\,\text{s}) / 3600)$. Experiment B evaluates 200 trajectories per setting across 2~m, 5~m, 10~m, and 15~m GPS error, 30\% packet dropout, and 15\% sudden jump spikes (60--110~m). Synthetic tests verify software behaviour under stated assumptions and do not represent field tourist trials.
 
 \textbf{Implemented System Protocol (Experiments C and D):} Experiment C runs 100 live cryptographic issuance and verification trials per attack/validity condition. Experiment D executes 20 end-to-end HTTP + WebSocket incident cycles against a local Uvicorn/FastAPI server and measures 100 concurrent telemetry requests across 10 worker threads.
 
 \section{Results and Discussion}
 
 \subsection{Experiment A: 10-Seed Model Comparison and Feature Ablation (Simulated)}
-Table~\ref{tab:exp_a} and Fig.~\ref{fig:exp_a} summarize detection metrics across 10 independent seeds (300 held-out trajectories per seed). Static rule thresholds achieved full recall ($1.0000 \pm 0.0000$) but produced a high false-alert rate ($19.55 \pm 0.57$ FA/hr, F1 = $0.5108 \pm 0.0267$) because fixed thresholds flag ordinary sightseeing pauses and speed fluctuations. By learning the multivariate normal manifold, LOF ($0.9956 \pm 0.0032$ F1, $0.09 \pm 0.07$ FA/hr) and Isolation Forest ($0.9677 \pm 0.0110$ F1, $0.66 \pm 0.29$ FA/hr) dramatically reduced false alerts while keeping detection delay around 5.1--5.5~s. LOF slightly outperformed Isolation Forest on compact normal clusters, whereas Isolation Forest offers $O(\log n)$ tree scoring independent of stored training samples. The hybrid Geo-fencing + Isolation Forest model scored $0.9672 \pm 0.0117$ F1; we therefore do not claim unconditional superiority over standalone Isolation Forest or LOF, as zone dampening trades minor boundary recall for explicit restricted-zone escalation.
+Table~\ref{tab:exp_a} and Fig.~\ref{fig:exp_a} summarize detection metrics across 10 independent seeds (300 held-out trajectories per seed). Static rule thresholds achieved full recall ($1.000 \pm 0.000$) but produced a high false-alert rate ($19.55 \pm 0.50$ FA/hr, F1 = $0.516 \pm 0.025$) because fixed thresholds flag ordinary sightseeing pauses and benign wandering. By learning the multivariate normal manifold, LOF ($0.993 \pm 0.004$ F1, $0.15 \pm 0.10$ FA/hr) and Isolation Forest ($0.972 \pm 0.018$ F1, $0.38 \pm 0.19$ FA/hr) dramatically reduced false alerts with 6.9--9.9~s mean delay. LOF slightly outperformed Isolation Forest on compact normal clusters, whereas Isolation Forest offers $O(\log n)$ tree scoring independent of stored training samples. The hybrid Geo-fencing + Isolation Forest model scored $0.972 \pm 0.018$ F1, matching standalone Isolation Forest; its restricted-zone escalation was not evaluated separately.
 
 \begin{table}[t]
 \centering
@@ -155,15 +155,15 @@ Table~\ref{tab:exp_a} and Fig.~\ref{fig:exp_a} summarize detection metrics acros
 \toprule
 \textbf{Model} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{FA/hr} & \textbf{Delay(s)} \\
 \midrule
-Rule-Based & $.344 \pm .024$ & $1.000 \pm .000$ & $.511 \pm .027$ & $19.55 \pm 0.57$ & $10.60 \pm 0.50$ \\
-LOF & $.991 \pm .006$ & $1.000 \pm .000$ & $.996 \pm .003$ & $0.09 \pm 0.07$ & $5.53 \pm 0.33$ \\
-Isolation Forest & $.942 \pm .022$ & $.996 \pm .004$ & $.968 \pm .011$ & $0.66 \pm 0.29$ & $5.09 \pm 0.06$ \\
-Geo-fence + IF & $.941 \pm .023$ & $.996 \pm .004$ & $.967 \pm .012$ & $0.68 \pm 0.31$ & $5.09 \pm 0.06$ \\
+Rule-Based & $.349 \pm .023$ & $1.000 \pm .000$ & $.516 \pm .025$ & $19.55 \pm 0.50$ & $10.75 \pm 0.90$ \\
+LOF & $.987 \pm .008$ & $1.000 \pm .000$ & $.993 \pm .004$ & $0.15 \pm 0.10$ & $6.87 \pm 0.97$ \\
+Isolation Forest & $.965 \pm .017$ & $.983 \pm .034$ & $.972 \pm .018$ & $0.38 \pm 0.19$ & $9.90 \pm 1.43$ \\
+Geo-fence + IF & $.965 \pm .017$ & $.981 \pm .034$ & $.972 \pm .018$ & $0.38 \pm 0.19$ & $9.82 \pm 1.32$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:ablation} reports the 10-seed feature-ablation study. Stop duration alone performs poorly (IF F1 = $0.456 \pm 0.022$, $19.63$ FA/hr) because legitimate sightseeing stops also accumulate dwell time. Speed alone misses stationary off-route incidents (IF recall = $0.580 \pm 0.034$, F1 = $0.710 \pm 0.027$). Route deviation alone is the strongest single cue in planned-route simulations (IF F1 = $0.987 \pm 0.009$, LOF F1 = $0.999 \pm 0.001$), while using all seven features preserves near-ceiling accuracy (IF F1 = $0.968$, LOF F1 = $0.996$) and remains essential when no planned route is registered or when erratic speed bursts occur on-route.
+Table~\ref{tab:ablation} reports the 10-seed feature-ablation study. Stop duration alone performs poorly (IF F1 = $0.452 \pm 0.027$, $18.32$ FA/hr) because legitimate sightseeing stops also accumulate dwell time. Speed alone misses stationary off-route incidents (IF recall = $0.579 \pm 0.056$, F1 = $0.707 \pm 0.043$). Route deviation alone is the strongest single cue in planned-route simulations (IF F1 = $0.985 \pm 0.009$, LOF F1 = $0.989 \pm 0.006$), while using all seven features preserves near-ceiling accuracy (IF F1 = $0.972$, LOF F1 = $0.993$) and remains essential when no planned route is registered or when erratic speed bursts occur on-route.
 
 \begin{table}[t]
 \centering
@@ -174,16 +174,16 @@ Table~\ref{tab:ablation} reports the 10-seed feature-ablation study. Stop durati
 \toprule
 \textbf{Model} & \textbf{Feature Subset} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{FA/hr} \\
 \midrule
-IF & Speed only (3) & $.923 \pm .035$ & $.580 \pm .034$ & $.710 \pm .027$ & $0.53 \pm 0.29$ \\
-LOF & Speed only (3) & $.870 \pm .041$ & $.662 \pm .050$ & $.746 \pm .022$ & $1.14 \pm 0.53$ \\
-IF & Stop duration (1) & $.318 \pm .032$ & $.868 \pm .090$ & $.456 \pm .022$ & $19.63 \pm 2.85$ \\
-LOF & Stop duration (1) & $.255 \pm .018$ & $1.000 \pm .000$ & $.405 \pm .023$ & $30.00 \pm 0.00$ \\
-IF & Route dev. (2) & $.974 \pm .017$ & $1.000 \pm .000$ & $.987 \pm .009$ & $0.28 \pm 0.20$ \\
-LOF & Route dev. (2) & $.999 \pm .002$ & $1.000 \pm .000$ & $.999 \pm .001$ & $0.01 \pm 0.03$ \\
-IF & Speed + Stop (4) & $.907 \pm .043$ & $.597 \pm .030$ & $.717 \pm .020$ & $0.70 \pm 0.42$ \\
-LOF & Speed + Stop (4) & $.856 \pm .052$ & $.647 \pm .034$ & $.732 \pm .015$ & $1.30 \pm 0.59$ \\
-IF & All features (7) & $.942 \pm .022$ & $.996 \pm .004$ & $.968 \pm .011$ & $0.66 \pm 0.29$ \\
-LOF & All features (7) & $.991 \pm .006$ & $1.000 \pm .000$ & $.996 \pm .003$ & $0.09 \pm 0.07$ \\
+IF & Speed only (3) & $.929 \pm .057$ & $.579 \pm .056$ & $.707 \pm .043$ & $0.52 \pm 0.44$ \\
+LOF & Speed only (3) & $.825 \pm .059$ & $.729 \pm .064$ & $.765 \pm .033$ & $1.74 \pm 0.66$ \\
+IF & Stop duration (1) & $.323 \pm .030$ & $.808 \pm .102$ & $.452 \pm .027$ & $18.32 \pm 3.34$ \\
+LOF & Stop duration (1) & $.259 \pm .018$ & $1.000 \pm .000$ & $.411 \pm .023$ & $30.00 \pm 0.00$ \\
+IF & Route dev. (2) & $.970 \pm .017$ & $1.000 \pm .000$ & $.985 \pm .009$ & $0.32 \pm 0.17$ \\
+LOF & Route dev. (2) & $.979 \pm .012$ & $1.000 \pm .000$ & $.989 \pm .006$ & $0.23 \pm 0.14$ \\
+IF & Speed + Stop (4) & $.870 \pm .072$ & $.612 \pm .050$ & $.711 \pm .039$ & $1.07 \pm 0.63$ \\
+LOF & Speed + Stop (4) & $.872 \pm .049$ & $.650 \pm .042$ & $.741 \pm .027$ & $1.11 \pm 0.51$ \\
+IF & All features (7) & $.965 \pm .017$ & $.983 \pm .034$ & $.972 \pm .018$ & $0.38 \pm 0.19$ \\
+LOF & All features (7) & $.987 \pm .008$ & $1.000 \pm .000$ & $.993 \pm .004$ & $0.15 \pm 0.10$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -196,7 +196,7 @@ LOF & All features (7) & $.991 \pm .006$ & $1.000 \pm .000$ & $.996 \pm .003$ & 
 \end{figure}
 
 \subsection{Experiment B: GPS Error and Jump Sensitivity}
-As shown in Table~\ref{tab:exp_b} and Fig.~\ref{fig:exp_b}, the hybrid detector tolerated 30\% missing GPS fixes (F1 = 0.9910, 0.21 false alerts/hr) and stayed effective at 2--5~m noise (F1 = 0.8235--0.8352). At 10--15~m error or 15\% jump spikes, raw position jitter inflated apparent speeds and route deviations, pushing false alerts to 10.60--29.61 per tourist-hour. Urban-canyon deployments should therefore apply Hampel or Kalman smoothing before feature computation.
+As shown in Table~\ref{tab:exp_b} and Fig.~\ref{fig:exp_b}, the hybrid detector tolerated 30\% missing GPS fixes (F1 = 0.9623, 0.81 false alerts/hr) and stayed effective at 2--5~m noise (F1 = 0.7971--0.9643). At 10--15~m error or 15\% jump spikes, raw position jitter inflated apparent speeds and route deviations, pushing false alerts to 9.78--29.24 per tourist-hour. Urban-canyon deployments should therefore apply Hampel or Kalman smoothing before feature computation.
 
 \begin{table}[t]
 \centering
@@ -207,12 +207,12 @@ As shown in Table~\ref{tab:exp_b} and Fig.~\ref{fig:exp_b}, the hybrid detector 
 \toprule
 \textbf{GPS Condition} & \textbf{FN} & \textbf{FP} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{FA/hr} \\
 \midrule
-2~m GPS error & 0 & 21 & 0.7000 & 1.0000 & 0.8235 & 4.17 \\
-5~m GPS error & 11 & 4 & 0.9048 & 0.7755 & 0.8352 & 0.79 \\
-10~m GPS error & 14 & 53 & 0.4045 & 0.7200 & 0.5180 & 10.60 \\
-15~m GPS error & 0 & 143 & 0.2513 & 1.0000 & 0.4017 & 28.22 \\
-Missing GPS (30\%) & 0 & 1 & 0.9821 & 1.0000 & 0.9910 & 0.21 \\
-GPS jumps (15\%) & 0 & 150 & 0.2424 & 1.0000 & 0.3902 & 29.61 \\
+2~m GPS error & 0 & 28 & 0.6627 & 1.0000 & 0.7971 & 5.79 \\
+5~m GPS error & 2 & 2 & 0.9643 & 0.9643 & 0.9643 & 0.42 \\
+10~m GPS error & 7 & 45 & 0.5500 & 0.8871 & 0.6790 & 9.78 \\
+15~m GPS error & 0 & 139 & 0.2404 & 1.0000 & 0.3877 & 26.73 \\
+Missing GPS (30\%) & 0 & 4 & 0.9273 & 1.0000 & 0.9623 & 0.81 \\
+GPS jumps (15\%) & 0 & 154 & 0.2143 & 1.0000 & 0.3529 & 29.24 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -272,7 +272,7 @@ Mean / P95 telemetry API response time & 1132.53 / 1402.34 ms \\
 First, Experiments A and B rely on synthetic trajectories; consent-based field traces are needed to capture real tourist sightseeing and transit variety. Second, Experiment B highlights sensitivity to 10--15~m GPS error and jump spikes, motivating a Hampel or Kalman filter prior to feature extraction. Third, Experiment C benchmarked our local permissioned ledger state machine rather than a multi-node Hyperledger Fabric Raft cluster, where consensus latency will exceed sub-millisecond local checks. Finally, multi-hour Android field tests are needed to quantify battery consumption under continuous GPS and cellular handoffs.
 
 \section{Conclusion}
-We implemented and evaluated a six-module Smart Tourist Safety Monitoring and Incident Response System combining Kotlin mobile telemetry, FastAPI/PostGIS services, Haversine and polygonal geo-fencing, unsupervised movement-anomaly detection, Ed25519 + SHA-256 permissioned identity anchoring, and a React/OpenStreetMap authority dashboard. Automated Python, Android, and React builds pass, and controlled 10-seed trajectory-split evaluations establish F1-scores of $0.9956 \pm 0.0032$ (LOF) and $0.9677 \pm 0.0110$ (Isolation Forest) versus $0.5108 \pm 0.0267$ for static rules, alongside 100\% rejection across five credential attack vectors on our local ledger and 137.37~ms average live WebSocket alert delivery.
+We implemented and evaluated a six-module Smart Tourist Safety Monitoring and Incident Response System combining Kotlin mobile telemetry, FastAPI/PostGIS services, Haversine and polygonal geo-fencing, unsupervised movement-anomaly detection, Ed25519 + SHA-256 permissioned identity anchoring, and a React/OpenStreetMap authority dashboard. All 18 automated Python, Android, and React builds/tests pass, and controlled 10-seed trajectory-split evaluations establish F1-scores of $0.9934 \pm 0.0043$ (LOF) and $0.9724 \pm 0.0182$ (Isolation Forest) versus $0.5164 \pm 0.0255$ for static rules, alongside 100\% rejection across five credential attack vectors on our local ledger and 137.37~ms average live WebSocket alert delivery.
 
 \section*{Acknowledgement}
 The authors thank the Department of Computer Science and Engineering, K. S. Rangasamy College of Technology (Autonomous), Tiruchengode, Tamil Nadu, India, for academic support and laboratory facilities.
